@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Revolución Industrial · examen oral</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Libre+Franklin:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Estética: cartel de fábrica del siglo XIX (hollín, hierro y óxido). Una columna de lectura pensada para el móvil. */
+:root{
+  --paper:#F3F0EA; --card:#FFFFFF; --ink:#1E1B18; --muted:#6B645B; --line:#DDD6CA;
+  --rust:#A9481F; --rust-soft:#F6E4DA; --steel:#2F5D73; --steel-soft:#E1ECF1;
+  --ok:#1B7A4A; --ok-soft:#DFF3E8; --warn:#8A5A00; --warn-soft:#FBF0D9; --bad:#B3202A; --bad-soft:#F9E3E4;
+  --display:"Zilla Slab", Rockwell, Georgia, serif;
+  --body:"Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --paper:#14120F; --card:#1E1B17; --ink:#EDE7DD; --muted:#A79E91; --line:#36312A;
+  --rust:#F08A5D; --rust-soft:#3A2418; --steel:#86B8CF; --steel-soft:#16282F;
+  --ok:#55C98F; --ok-soft:#14321F; --warn:#F0C060; --warn-soft:#332810; --bad:#FF7479; --bad-soft:#3A1A20; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.5rem,4.5vw,2rem)}
+h3{font-size:1.2rem;margin-top:6px}
+p{margin:0}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+header.hero{padding-top:max(26px,env(safe-area-inset-top,0px));padding-bottom:18px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end}
+.eyebrow{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.hero h1{font-size:clamp(2.1rem,7.5vw,3.4rem);margin-top:6px}
+.hero h1 em{font-style:normal;color:var(--rust)}
+.hero .sub{color:var(--muted);margin-top:8px;max-width:50ch}
+.year{font-family:var(--display);font-weight:700;font-size:clamp(3rem,12vw,5.6rem);line-height:.85;color:var(--steel);text-align:right}
+.year small{display:block;font-family:var(--body);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:6px}
+.rail{height:6px;margin-top:14px;background:repeating-linear-gradient(90deg,var(--ink) 0 14px,transparent 14px 22px);opacity:.75}
+@media (max-width:520px){.hero .wrap{grid-template-columns:1fr}.year{text-align:left}}
+
+nav.tabs{position:sticky;top:0;z-index:9;background:var(--card);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{background:none;border:0;padding:14px 12px 11px;white-space:nowrap;font-weight:700;font-size:.92rem;color:var(--muted);border-bottom:3px solid transparent}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--rust)}
+main{padding-block:24px 72px}
+section.view{display:grid;gap:18px}
+section.view[hidden]{display:none}
+.lead{color:var(--muted);max-width:62ch}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px 16px;font-weight:700;min-height:44px}
+.btn.primary{background:var(--rust);border-color:var(--rust);color:#fff}
+@media (prefers-color-scheme: dark){.btn.primary{color:#1E1B17}}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* Apuntes */
+.sec h2 .n{color:var(--rust);margin-right:6px}
+.sec h3 .n{color:var(--steel);margin-right:4px;font-family:var(--mono);font-size:.95rem}
+.sec ul{margin:8px 0 0;padding-left:20px}
+.sec li{margin:3px 0}
+.sec li::marker{color:var(--rust)}
+.sec .sub-block{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.def{background:var(--steel-soft);border-left:4px solid var(--steel);border-radius:6px;padding:12px 14px;margin-top:10px}
+.concepts{display:grid;gap:8px;margin-top:12px}
+.concept{background:var(--rust-soft);border-radius:6px;padding:9px 12px;font-size:.95rem}
+.concept b{color:var(--rust)}
+body.tapar .concept span, body.tapar .def span{filter:blur(6px);cursor:pointer;transition:filter .2s}
+body.tapar .concept.open span, body.tapar .def.open span{filter:none}
+.toolbar{position:sticky;top:52px;z-index:5;background:var(--paper);padding:8px 0}
+
+/* Simulacro */
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:14px}
+.qmeta{display:flex;justify-content:space-between;gap:10px;font-size:.82rem;color:var(--muted);font-weight:700}
+.tag{background:var(--steel-soft);color:var(--steel);border-radius:999px;padding:2px 10px}
+.qtext{font-family:var(--display);font-size:clamp(1.35rem,4.8vw,1.8rem);line-height:1.25}
+.hint{color:var(--muted);font-size:.92rem}
+.answer{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.answer[hidden]{display:none}
+.keys{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.keys label{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border-radius:6px;padding:8px 10px;cursor:pointer}
+.keys input{width:20px;height:20px;margin-top:2px;accent-color:var(--ok);flex:none}
+.model{background:var(--steel-soft);border-radius:8px;padding:12px 14px}
+.model b.lbl{display:block;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);margin-bottom:4px}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grade .btn{padding:10px 6px;font-size:.9rem}
+.g-ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.g-mid{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.g-bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 4px}
+.stat .v{font-family:var(--mono);font-size:1.4rem;font-weight:500}
+.stat .k{font-size:.75rem;color:var(--muted);font-weight:700}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+select{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:9px 10px;min-height:44px;max-width:100%}
+.chk{display:flex;gap:8px;align-items:center;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--rust)}
+
+/* Ficha */
+.act h3{font-size:1.15rem}
+.act .q{margin-top:10px;font-weight:600}
+.ans{display:block;margin-top:4px;background:var(--ok-soft);border-radius:6px;padding:8px 12px;cursor:pointer;position:relative}
+.ans.hide{color:transparent;background:var(--paper);border:1px dashed var(--line);user-select:none}
+.ans.hide::after{content:"Toca para ver la respuesta";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.85rem;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin-top:8px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--paper)}
+.tscroll{overflow-x:auto}
+
+/* Plan */
+.day h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.day h3 small{font-family:var(--body);font-size:.8rem;color:var(--muted)}
+.tasks{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.tasks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.tasks input{width:20px;height:20px;margin-top:2px;accent-color:var(--ok);flex:none}
+.tasks input:checked + span{text-decoration:line-through;color:var(--muted)}
+.tip{border-left:4px solid var(--rust);background:var(--rust-soft);border-radius:6px;padding:12px 14px}
+.tip ol{margin:6px 0 0;padding-left:20px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Geografía e Historia · 4.º ESO · examen oral, miércoles 9</p>
+      <h1>La Revolución <em>Industrial</em></h1>
+      <p class="sub">Tus apuntes pasados a limpio, un simulacro para practicar en voz alta y la ficha de repaso resuelta.</p>
+    </div>
+    <div class="year mono">1769<small>la máquina de Watt</small></div>
+  </div>
+  <div class="wrap"><div class="rail" aria-hidden="true"></div></div>
+</header>
+
+<nav class="tabs" aria-label="Secciones">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" data-tab="oral" aria-selected="true">Simulacro oral</button>
+    <button class="tab" role="tab" data-tab="apuntes" aria-selected="false">Apuntes</button>
+    <button class="tab" role="tab" data-tab="ficha" aria-selected="false">Ficha resuelta</button>
+    <button class="tab" role="tab" data-tab="plan" aria-selected="false">Plan</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ SIMULACRO ORAL ============ -->
+<section class="view" id="v-oral">
+  <p class="lead">Lee (o escucha) la pregunta y <b>contéstala en voz alta</b>, como si estuvieras delante de la profe. Cuando acabes, pulsa «Ver respuesta», marca las ideas clave que dijiste y sé sincero con la nota. Las que falles te volverán a salir.</p>
+
+  <div class="stats" id="stats"></div>
+  <div class="bar" id="bar" aria-hidden="true"></div>
+
+  <div class="row">
+    <select id="f-bloque" aria-label="Elegir bloque">
+      <option value="all">Todas las preguntas</option>
+      <option value="1">1. Causas</option>
+      <option value="2">2. Primera Revolución</option>
+      <option value="3">3. Segunda Revolución</option>
+      <option value="4">4. Consecuencias sociales</option>
+      <option value="F">Preguntas de la ficha</option>
+    </select>
+    <label class="chk"><input type="checkbox" id="f-fallos"> Solo las que fallé</label>
+  </div>
+
+  <div class="qcard" id="qcard">
+    <div class="qmeta"><span class="tag" id="q-tag"></span><span class="mono" id="q-count"></span></div>
+    <p class="qtext" id="q-text"></p>
+    <div class="row">
+      <button class="btn" id="q-say" type="button">🔊 Escuchar</button>
+      <button class="btn primary" id="q-show" type="button">Ver respuesta</button>
+    </div>
+    <p class="hint" id="q-hint">Truco: empieza definiendo, luego da la causa o el ejemplo, y termina con la consecuencia.</p>
+    <div class="answer" id="q-ans" hidden>
+      <div>
+        <p class="hint" style="margin-bottom:6px">Marca las ideas que has dicho:</p>
+        <ul class="keys" id="q-keys"></ul>
+      </div>
+      <div class="model"><b class="lbl">Respuesta modelo</b><p id="q-model"></p></div>
+      <div class="grade">
+        <button class="btn g-ok" data-g="ok" type="button">Me la sabía</button>
+        <button class="btn g-mid" data-g="mid" type="button">Más o menos</button>
+        <button class="btn g-bad" data-g="bad" type="button">No me la sabía</button>
+      </div>
+    </div>
+  </div>
+  <div class="row"><button class="btn" id="q-skip" type="button">Saltar pregunta</button><button class="btn" id="q-reset" type="button">Borrar mi progreso</button></div>
+</section>
+
+<!-- ============ APUNTES ============ -->
+<section class="view" id="v-apuntes" hidden>
+  <p class="lead">Tus apuntes del cuaderno, numerados igual. Los recuadros naranjas explican palabras que te pueden preguntar. Con «Tapar conceptos» se ocultan las explicaciones: intenta decirlas tú y toca para comprobar.</p>
+  <div class="toolbar row"><button class="btn" id="tapar" type="button">Tapar conceptos</button></div>
+
+  <div class="panel sec">
+    <div class="def"><b>Revolución Industrial:</b> <span>es el proceso de crecimiento continuo y acelerado de la economía que tuvo lugar desde la segunda mitad del siglo XVIII en Gran Bretaña.</span></div>
+  </div>
+
+  <div class="panel sec">
+    <h2><span class="n">1.</span>Causas</h2>
+
+    <div class="sub-block">
+      <h3><span class="n">1.1</span> Revolución demográfica</h3>
+      <ul>
+        <li>En el siglo XVIII, en Gran Bretaña, hubo un crecimiento de la población elevado y prolongado gracias a:
+          <ul>
+            <li>Una <b>natalidad alta</b>.</li>
+            <li>Un <b>descenso de la mortalidad</b> por:
+              <ul>
+                <li><b>Mejoras alimenticias</b>: mejores técnicas y nuevos cultivos (millo y papas).</li>
+                <li><b>Progresos en la higiene</b> privada (jabón y ropa de algodón) y pública (agua potable y limpieza de calles).</li>
+                <li><b>Mejoras sanitarias</b>: vacuna contra la viruela y hospitales.</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><b>Consecuencias:</b>
+          <ul>
+            <li>Al haber más población, aumentó la demanda de productos agrícolas e industriales.</li>
+            <li>Aumentó la mano de obra.</li>
+            <li>Aumentó la esperanza de vida.</li>
+            <li>Se intensificaron los movimientos migratorios.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="concepts">
+        <div class="concept"><b>Natalidad / mortalidad:</b> <span>cuántos niños nacen y cuántas personas mueren en un año. Si nacen muchos y mueren menos, la población crece.</span></div>
+        <div class="concept"><b>Mano de obra:</b> <span>las personas disponibles para trabajar.</span></div>
+        <div class="concept"><b>Esperanza de vida:</b> <span>los años que, de media, se espera que viva una persona.</span></div>
+      </div>
+    </div>
+
+    <div class="sub-block">
+      <h3><span class="n">1.2</span> Revolución agrícola</h3>
+      <ul>
+        <li>Entre los siglos XVII y XVIII se produjeron cambios en el campo:
+          <ul>
+            <li><b>Sistema Norfolk</b> (rotación cuatrienal + plantas forrajeras): mayor producción y desarrollo de la ganadería, que daba alimento y abono (fertilización).</li>
+            <li>Perfeccionamiento de las herramientas y mecanización.</li>
+            <li>Nuevos sistemas de drenaje, que aumentaron la superficie cultivada.</li>
+            <li>Nuevos cultivos (millo, papa, etc.).</li>
+          </ul>
+        </li>
+        <li><b>Transformación de las estructuras agrarias:</b>
+          <ul>
+            <li>Las <b>«Enclosure Acts»</b> (leyes de cercamientos) permitieron a los grandes propietarios apropiarse de las tierras comunales y cercarlas.</li>
+            <li>La agricultura se ve como un <b>negocio</b> en el que invertir y obtener beneficios.</li>
+            <li>Provocan la <b>ruina de los campesinos</b>, que tienen que emigrar → <b>éxodo rural</b>.</li>
+          </ul>
+        </li>
+        <li><b>Consecuencias:</b> aumentan la producción y los beneficios, que se <b>reinvierten</b> en otros negocios (banca e industria).</li>
+      </ul>
+      <div class="concepts">
+        <div class="concept"><b>Rotación cuatrienal:</b> <span>la tierra se divide en cuatro partes y cada año se cambia el cultivo de cada una. Así no hace falta dejar ninguna en barbecho (sin sembrar para que descanse).</span></div>
+        <div class="concept"><b>Plantas forrajeras:</b> <span>plantas que sirven de comida para el ganado (como el trébol o el nabo).</span></div>
+        <div class="concept"><b>Tierras comunales:</b> <span>tierras que eran de todo el pueblo y que los campesinos pobres usaban para pastar o recoger leña.</span></div>
+        <div class="concept"><b>Cercamientos:</b> <span>cerrar con vallas tierras comunales y campos abiertos, que pasan a ser propiedad privada.</span></div>
+        <div class="concept"><b>Éxodo rural:</b> <span>la gente se va del campo a la ciudad en busca de trabajo.</span></div>
+        <div class="concept"><b>Reinvertir:</b> <span>usar las ganancias de un negocio para meterlas en otro negocio.</span></div>
+      </div>
+    </div>
+
+    <div class="sub-block">
+      <h3><span class="n">1.3</span> Condicionantes británicos</h3>
+      <ul>
+        <li><b>Mercado interior sólido:</b> buenas comunicaciones terrestres y fluviales, y ausencia de aduanas interiores.</li>
+        <li><b>Comercio exterior lucrativo:</b> venta de productos a las colonias (las Trece Colonias y la India).</li>
+        <li><b>Mentalidad de negocios:</b> una burguesía abierta a la inversión y al riesgo.</li>
+        <li><b>Abundancia de materias primas:</b> carbón y hierro.</li>
+      </ul>
+      <div class="concepts">
+        <div class="concept"><b>Aduana interior:</b> <span>un control dentro del mismo país donde se cobraba por pasar mercancías de una región a otra. Sin ellas, vender por todo el país es más barato.</span></div>
+        <div class="concept"><b>Lucrativo:</b> <span>que da mucho dinero.</span></div>
+        <div class="concept"><b>Burguesía:</b> <span>grupo social de comerciantes, banqueros y empresarios que viven de sus negocios.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel sec">
+    <h2><span class="n">2.</span>Primera Revolución Industrial</h2>
+
+    <div class="sub-block">
+      <h3><span class="n">2.1</span> Del taller a la fábrica</h3>
+      <ul>
+        <li><b>Taller (hacia 1700):</b> trabajo manual con herramientas básicas.</li>
+        <li><b>Manufactura real y taller (hacia 1750):</b> trabajo semimanual con herramientas y maquinaria hidráulica (movida por agua).</li>
+        <li><b>Fábrica industrial (desde 1770):</b> trabajo con maquinaria a vapor.</li>
+        <li>Nuevo lugar de trabajo → <b>la fábrica</b>. Nuevos trabajadores → <b>los obreros</b>:
+          <ul>
+            <li>Especializados en una fase del proceso productivo (<b>división del trabajo</b>).</li>
+            <li>Con <b>horario fijo</b> y al ritmo de la máquina.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="concepts">
+        <div class="concept"><b>Máquina de vapor:</b> <span>máquina que quema carbón para calentar agua; el vapor mueve un pistón y así las máquinas funcionan sin fuerza humana ni de los ríos. James Watt la mejoró en 1769.</span></div>
+        <div class="concept"><b>División del trabajo:</b> <span>cada obrero hace siempre la misma parte del producto, en vez de hacerlo entero. Así se produce más rápido.</span></div>
+        <div class="concept"><b>Sistema fabril:</b> <span>muchos obreros trabajan juntos con máquinas, en un mismo edificio y con horario fijo.</span></div>
+      </div>
+    </div>
+
+    <div class="sub-block">
+      <h3><span class="n">2.2</span> Sectores pioneros</h3>
+      <ul>
+        <li><b>Industria textil</b>, principalmente la <b>algodonera</b>:
+          <ul>
+            <li>La materia prima (el algodón) llegaba de las Trece Colonias y de la India.</li>
+            <li>Fue la primera en incorporar innovaciones técnicas: en el <b>hilado</b> → hiladoras mecánicas; en el <b>tejido</b> → lanzadera volante.</li>
+            <li>La maquinaria a vapor supuso una mayor producción → venta a nivel internacional.</li>
+            <li>Los beneficios se reinvirtieron en otras actividades (agricultura y siderurgia).</li>
+          </ul>
+        </li>
+        <li><b>Industria siderúrgica:</b>
+          <ul>
+            <li>Uso del <b>carbón de coque</b> (de origen mineral) para fabricar hierro, que al principio salía frágil y caro.</li>
+            <li>A finales del siglo XVIII se crea un nuevo procedimiento → los <b>altos hornos</b>: hierro de calidad y barato, y aparición del <b>acero</b>.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="concepts">
+        <div class="concept"><b>Hilar / tejer:</b> <span>hilar es convertir el algodón en hilo; tejer es cruzar los hilos para hacer tela.</span></div>
+        <div class="concept"><b>Siderurgia:</b> <span>la industria que fabrica hierro y acero.</span></div>
+        <div class="concept"><b>Carbón de coque:</b> <span>carbón mineral tratado para que queme a más temperatura. Sustituyó al carbón vegetal (de madera).</span></div>
+        <div class="concept"><b>Alto horno:</b> <span>horno muy alto donde se funde el mineral de hierro con carbón a temperaturas altísimas.</span></div>
+      </div>
+    </div>
+
+    <div class="sub-block">
+      <h3><span class="n">2.3</span> Revolución de los transportes</h3>
+      <ul>
+        <li>En la segunda mitad del siglo XVIII mejoran:
+          <ul>
+            <li>El transporte terrestre, con <b>carreteras</b>.</li>
+            <li>El transporte fluvial, con la construcción de <b>canales</b>: más barato, más seguro y con mayor cantidad y volumen de carga.</li>
+          </ul>
+        </li>
+        <li>A principios del siglo XIX se aplica la máquina de vapor a la navegación marítima → <b>barco a vapor de Fulton</b>.</li>
+        <li>A principios del siglo XIX aparece la <b>locomotora a vapor de Stephenson</b>:
+          <ul>
+            <li>Permitió el transporte de mercancías y pasajeros <b>seguro, rápido y barato</b>.</li>
+            <li>Favoreció el desarrollo de otros sectores: <b>minería</b> (extracción de carbón y hierro), <b>metalurgia</b> (fabricación de hierro) y <b>siderurgia</b> (fabricación de raíles y ferrocarriles).</li>
+          </ul>
+        </li>
+        <li><b>Consecuencias:</b> favoreció el desarrollo de:
+          <ul>
+            <li>Otras actividades y nuevos oficios.</li>
+            <li>El comercio → reducción de precios y de tiempo.</li>
+            <li>La especialización económica mundial: países industrializados frente a países con materias primas.</li>
+            <li>Cambios en la vida cotidiana: mejora de la dieta (transporte de alimentos perecederos), emigración y exploración del mundo.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="concepts">
+        <div class="concept"><b>Fluvial:</b> <span>por los ríos.</span></div>
+        <div class="concept"><b>Alimentos perecederos:</b> <span>los que se estropean rápido, como la leche, el pescado o la fruta. Con el tren llegaban frescos a las ciudades.</span></div>
+        <div class="concept"><b>Especialización económica mundial:</b> <span>unos países se dedican a fabricar productos industriales y otros a vender materias primas.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel sec">
+    <h2><span class="n">3.</span>Segunda Revolución Industrial</h2>
+
+    <div class="sub-block">
+      <h3><span class="n">3.1</span> Nuevas fuentes de energía</h3>
+      <ul>
+        <li><b>Electricidad:</b> se aplica a nuevos medios de transporte y a las comunicaciones.</li>
+        <li><b>Petróleo:</b> gran desarrollo tras la invención del <b>motor de explosión</b>.</li>
+      </ul>
+      <div class="concepts">
+        <div class="concept"><b>Motor de explosión:</b> <span>motor que quema gasolina (derivada del petróleo) dentro de un cilindro. Es el motor de los coches.</span></div>
+      </div>
+    </div>
+
+    <div class="sub-block">
+      <h3><span class="n">3.2</span> Nuevas industrias pioneras</h3>
+      <ul>
+        <li><b>Siderúrgica:</b> con la aparición del <b>convertidor Bessemer</b> se produce acero más barato.</li>
+        <li><b>Química:</b> emplea los derivados del petróleo y el caucho para crear productos sintéticos, farmacéuticos, etc.</li>
+        <li><b>Eléctrica:</b> con las nuevas fuentes se produce y distribuye electricidad.</li>
+        <li><b>Automovilística.</b></li>
+        <li>Se busca aumentar la producción. Aparecen:
+          <ul>
+            <li><b>Taylorismo:</b> el proceso productivo se divide en pequeñas tareas, según las cuales se cobra el salario.</li>
+            <li><b>Trabajo en cadena:</b> los productos pasan de operario en operario a través de una cinta de montaje.</li>
+            <li><b>Producción en serie:</b> fabricación en grandes cantidades a partir de piezas estandarizadas e iguales.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="concepts">
+        <div class="concept"><b>Convertidor Bessemer (1856):</b> <span>aparato que convierte el hierro en acero de forma rápida y barata. El acero es más resistente que el hierro.</span></div>
+        <div class="concept"><b>Sintético:</b> <span>fabricado artificialmente, no natural (como el plástico).</span></div>
+        <div class="concept"><b>Cadena de montaje:</b> <span>el producto avanza por una cinta y cada obrero hace siempre la misma tarea. Henry Ford la usó en 1913 para fabricar el Ford T.</span></div>
+        <div class="concept"><b>Piezas estandarizadas:</b> <span>piezas todas iguales, que sirven para cualquier unidad del producto.</span></div>
+      </div>
+    </div>
+
+    <div class="sub-block">
+      <h3><span class="n">3.3</span> Nuevo sistema económico</h3>
+      <ul>
+        <li>Aparece el <b>capitalismo industrial</b>, basado en el <b>liberalismo económico</b>.</li>
+        <li><b>Adam Smith</b> recoge las grandes teorías y establece los principios:
+          <ul>
+            <li><b>Libre iniciativa:</b> el motor económico es la obtención de beneficios y su reinversión.</li>
+            <li><b>Ley de la oferta y la demanda:</b> el mercado se autorregula entre productores y consumidores.</li>
+            <li><b>Ley de la competencia:</b> estimula la innovación y abarata la producción.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="concepts">
+        <div class="concept"><b>Capitalismo:</b> <span>sistema en el que las fábricas y los negocios son de propietarios privados que buscan ganar dinero.</span></div>
+        <div class="concept"><b>Liberalismo económico:</b> <span>idea de que el mercado debe ser libre y el Estado no debe intervenir en la economía.</span></div>
+        <div class="concept"><b>Oferta y demanda:</b> <span>si hay mucho de algo y poca gente lo quiere, baja el precio; si hay poco y mucha gente lo quiere, sube. Así el mercado se regula solo.</span></div>
+      </div>
+    </div>
+
+    <div class="sub-block">
+      <h3><span class="n">3.4</span> Nuevas empresas y banca</h3>
+      <ul>
+        <li>Hace falta crear nuevas empresas con mayor capacidad de inversión → <b>sociedades anónimas</b>:
+          <ul>
+            <li>El capital de la empresa se divide en participaciones (partes), llamadas <b>acciones</b>.</li>
+            <li>Se adquieren en la <b>Bolsa</b> → quien las compra se hace socio de la empresa.</li>
+          </ul>
+        </li>
+        <li>Los <b>bancos</b> adquieren un papel fundamental:
+          <ul>
+            <li>Los particulares guardan en ellos sus ahorros.</li>
+            <li>La banca presta dinero a la industria. Surge así el <b>capitalismo financiero</b>.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="concepts">
+        <div class="concept"><b>Capital:</b> <span>el dinero que se mete en una empresa para que funcione.</span></div>
+        <div class="concept"><b>Bolsa:</b> <span>el mercado donde se compran y venden acciones de empresas.</span></div>
+        <div class="concept"><b>Capitalismo financiero:</b> <span>etapa en la que los bancos, con el dinero de los ahorradores, financian y controlan la industria.</span></div>
+      </div>
+    </div>
+
+    <div class="sub-block">
+      <h3><span class="n">3.5</span> Expansión de la Revolución</h3>
+      <ul>
+        <li>Tras Gran Bretaña, otras potencias se industrializaron en diferentes fases:
+          <ul>
+            <li><b>Primera mitad del siglo XIX:</b> Bélgica y Francia.</li>
+            <li><b>Segunda mitad del siglo XIX:</b> Alemania, entre otras.</li>
+            <li><b>Finales del siglo XIX:</b> <b>Japón</b>, de forma muy rápida y potente:
+              <ul>
+                <li>Combinó el respeto a las tradiciones japonesas con la adquisición y formación en tecnología moderna y occidental.</li>
+                <li>Invirtió en industrias y ferrocarriles.</li>
+                <li>Destacan la industria textil y la pesada (armamento).</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="panel sec">
+    <h2><span class="n">4.</span>Consecuencias sociales</h2>
+
+    <div class="sub-block">
+      <h3><span class="n">4.1</span> Consecuencias demográficas</h3>
+      <ul>
+        <li>A lo largo del siglo XIX, la población europea se duplicó (de 203 a 408 millones) debido a:
+          <ul>
+            <li>El descenso de la mortalidad y el aumento de la esperanza de vida (de 35 a 50 años).</li>
+            <li>Una tasa de natalidad alta.</li>
+          </ul>
+        </li>
+        <li>Se producen grandes migraciones:
+          <ul>
+            <li><b>Éxodo rural:</b> del campo a las ciudades, donde se necesitaba mano de obra → proceso de <b>urbanización</b> de Europa.</li>
+            <li><b>Migraciones transoceánicas</b> a América, Australia y Nueva Zelanda:
+              <ul>
+                <li>Hasta 1870: británicos y escandinavos.</li>
+                <li>De 1870 en adelante: italianos, españoles, griegos y turcos.</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>Surge una nueva sociedad basada en la <b>igualdad jurídica</b>, pero:
+          <ul>
+            <li>Las mujeres seguían subordinadas al varón.</li>
+            <li>Había grandes diferencias económicas basadas en la propiedad.</li>
+          </ul>
+        </li>
+        <li>Aparece la <b>sociedad de clases</b>, dividida en burguesía y proletariado:
+          <ul>
+            <li><b>Burguesía:</b>
+              <ul>
+                <li><b>Alta burguesía:</b> empresarios de éxito cuyos valores se imponen al resto de la sociedad: importancia del trabajo y el esfuerzo, el ahorro y la sobriedad, y la exaltación de la familia y el hogar.</li>
+                <li><b>Pequeña burguesía</b> (maestros, pequeños comerciantes…): con cierto nivel económico y educativo.</li>
+              </ul>
+            </li>
+            <li><b>Proletariado:</b>
+              <ul>
+                <li>Mayoritariamente campesinos, desde pequeños propietarios hasta jornaleros.</li>
+                <li>El proletariado son los obreros de las fábricas.</li>
+                <li>Servicio doméstico.</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <div class="concepts">
+        <div class="concept"><b>Urbanización:</b> <span>las ciudades crecen porque cada vez más gente vive en ellas.</span></div>
+        <div class="concept"><b>Transoceánica:</b> <span>que cruza el océano.</span></div>
+        <div class="concept"><b>Igualdad jurídica:</b> <span>todos son iguales ante la ley; ya no hay privilegios por nacer noble, como en la sociedad estamental.</span></div>
+        <div class="concept"><b>Sociedad de clases:</b> <span>sociedad en la que el grupo al que perteneces depende del dinero y de lo que posees, no de tu nacimiento.</span></div>
+        <div class="concept"><b>Sobriedad:</b> <span>vivir con moderación, sin excesos ni lujos.</span></div>
+        <div class="concept"><b>Jornalero:</b> <span>campesino sin tierras que trabaja en las de otro a cambio de un jornal (un pago por día).</span></div>
+      </div>
+    </div>
+
+    <div class="sub-block">
+      <h3><span class="n">4.2</span> Movimiento obrero</h3>
+      <ul>
+        <li>Primeras manifestaciones, hasta mediados del siglo XIX:
+          <ul>
+            <li><b>Ludismo:</b> reacciones espontáneas contra las máquinas, a las que los obreros culpaban de sus malas condiciones laborales.</li>
+          </ul>
+        </li>
+        <li>A mediados del siglo XIX surgen las <b>ideologías obreras</b>:
+          <ul>
+            <li><b>Marxismo:</b> teoría política creada por <b>Karl Marx y Friedrich Engels</b> con el <b>Manifiesto Comunista</b>.
+              <ul>
+                <li>Defiende que existe una <b>lucha de clases</b> entre los opresores, la burguesía (propietaria de los medios de producción: máquinas y fábricas), y los oprimidos, los obreros (poseedores de la fuerza de trabajo).</li>
+                <li>Propone la revolución violenta de los trabajadores para tomar el poder (<b>dictadura del proletariado</b>).</li>
+                <li>Se llegaría a una <b>sociedad comunista</b>, sin clases sociales ni propiedad privada.</li>
+                <li>Defiende la intervención en política → <b>partidos socialistas</b>.</li>
+              </ul>
+            </li>
+            <li><b>Anarquismo:</b> teoría política desarrollada por varios pensadores; destacan <b>Proudhon y Bakunin</b>.
+              <ul>
+                <li>Se oponen a cualquier forma de <b>Estado</b>.</li>
+                <li>Defienden la colectivización de la propiedad.</li>
+                <li>Rechazan la participación en política.</li>
+                <li>Partidarios de métodos violentos.</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <div class="concepts">
+        <div class="concept"><b>Medios de producción:</b> <span>lo que se necesita para fabricar: las máquinas, las fábricas, las tierras.</span></div>
+        <div class="concept"><b>Fuerza de trabajo:</b> <span>la capacidad de trabajar de una persona. Es lo único que tiene el obrero para vender.</span></div>
+        <div class="concept"><b>Lucha de clases:</b> <span>para Marx, la historia es un enfrentamiento entre los que tienen los medios de producción y los que solo tienen su trabajo.</span></div>
+        <div class="concept"><b>Dictadura del proletariado:</b> <span>según Marx, el gobierno temporal de los obreros después de la revolución, para acabar con la burguesía.</span></div>
+        <div class="concept"><b>Colectivización:</b> <span>que las tierras y las fábricas pasen a ser de todos, no de un dueño privado.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FICHA ============ -->
+<section class="view" id="v-ficha" hidden>
+  <p class="lead">La ficha «Actividades de repaso · UP2 Un mundo conectado». Intenta responder tú primero y luego toca el recuadro para comprobarlo.</p>
+  <div class="row"><button class="btn" id="ficha-toggle" type="button">Destapar todas</button></div>
+
+  <div class="panel act">
+    <h3>1. Vocabulario de la unidad</h3>
+    <p class="q">Relaciona cada término con su definición.</p>
+    <span class="ans hide">1-c (cercamientos) · 2-f (sistema doméstico) · 3-d (sistema fabril) · 4-b (éxodo rural) · 5-a (sociedad anónima) · 6-e (liberalismo económico) · 7-h (monopolio) · 8-g (huelga) · 9-i (cadena de montaje) · 10-j (patente)</span>
+  </div>
+
+  <div class="panel act">
+    <h3>2. Línea del tiempo de inventos</h3>
+    <p class="q">Ordena los inventos de 1750 a 1925 y di qué cambió cada uno.</p>
+    <div class="ans hide"><div class="tscroll"><table>
+      <tr><th>Año</th><th>Invento</th><th>Qué cambió</th></tr>
+      <tr><td>1769</td><td>Máquina de vapor mejorada (Watt)</td><td>Las máquinas funcionan con carbón, sin depender de la fuerza humana ni de los ríos.</td></tr>
+      <tr><td>1825</td><td>Ferrocarril Stockton-Darlington (Stephenson)</td><td>Transporte de personas y mercancías rápido, seguro y barato.</td></tr>
+      <tr><td>1837</td><td>Telégrafo y código Morse (Morse)</td><td>Mensajes a larga distancia en pocos minutos.</td></tr>
+      <tr><td>1856</td><td>Convertidor Bessemer</td><td>Acero barato para raíles, puentes y edificios.</td></tr>
+      <tr><td>1876</td><td>Teléfono (Bell)</td><td>Hablar con alguien que está lejos.</td></tr>
+      <tr><td>1879</td><td>Bombilla práctica (Edison)</td><td>Luz eléctrica en casas, calles y fábricas.</td></tr>
+      <tr><td>1886</td><td>Automóvil de gasolina (Benz)</td><td>Transporte individual gracias al motor de explosión y al petróleo.</td></tr>
+      <tr><td>1913</td><td>Cadena de montaje del Ford T (Ford)</td><td>Producción en serie: coches más baratos para mucha gente.</td></tr>
+    </table></div>
+    <p style="margin-top:8px"><b>Pregunta final:</b> se concentran en la segunda mitad del siglo XIX (de 1850 a 1900). Se parecen en que usan las nuevas energías y materiales de la Segunda Revolución Industrial: la electricidad (teléfono, bombilla), el petróleo (automóvil) y el acero (Bessemer).</p></div>
+  </div>
+
+  <div class="panel act">
+    <h3>3. Cadena de problemas y soluciones: el textil</h3>
+    <p class="q">Completa la tabla con las palabras del recuadro.</p>
+    <div class="ans hide"><div class="tscroll"><table>
+      <tr><th>Año</th><th>Invento</th><th>Resolvió</th><th>Problema nuevo</th></tr>
+      <tr><td>1733</td><td><b>Lanzadera volante</b> (Kay)</td><td>Se tejía mucho más rápido.</td><td>Faltaba <b>hilo</b> para tantos telares.</td></tr>
+      <tr><td>1764</td><td>Spinning jenny (Hargreaves)</td><td>Una persona hilaba varios hilos a la vez.</td><td>El hilo era fino y se rompía.</td></tr>
+      <tr><td>1769</td><td><b>Water frame</b> (Arkwright)</td><td>Hilo fuerte movido por agua; primeras fábricas.</td><td>Las fábricas debían estar junto a los ríos.</td></tr>
+      <tr><td>1779</td><td>Mule (Crompton)</td><td>Producía <b>más hilo y más resistente</b>.</td><td>Sobraba hilo y faltaba capacidad para <b>tejer</b>.</td></tr>
+      <tr><td>1785</td><td><b>Telar mecánico</b> (Cartwright)</td><td>Se tejía con máquinas movidas por vapor.</td><td>Los tejedores manuales perdían su trabajo.</td></tr>
+    </table></div></div>
+    <p class="q">Piensa. ¿Por qué la máquina de vapor liberó a las fábricas de tener que estar junto a un río?</p>
+    <span class="ans hide">Porque la water frame necesitaba la corriente del río para moverse. La máquina de vapor funciona quemando carbón, que se puede llevar a cualquier sitio, así que las fábricas pudieron instalarse en las ciudades, cerca de las minas o de los puertos.</span>
+  </div>
+
+  <div class="panel act">
+    <h3>4. La población de Inglaterra y Gales</h3>
+    <p class="q">a) Gráfico de barras (1801: 8,9 · 1851: 17,9 · 1901: 32,5 millones).</p>
+    <span class="ans hide">Título: «Población de Inglaterra y Gales (1801-1901)». Eje horizontal: los años. Eje vertical: millones de habitantes, de 0 a 35, de 5 en 5. Tres barras, cada una más alta que la anterior.</span>
+    <p class="q">b) ¿Cuántas veces se multiplicó la población entre 1801 y 1901?</p>
+    <span class="ans hide">32,5 ÷ 8,9 ≈ 3,65. Se multiplicó casi por 4 (unas 3,7 veces).</span>
+    <p class="q">c) ¿Cómo pudo influir la vacuna de Jenner (1796)? Añade otra razón.</p>
+    <span class="ans hide">La vacuna evitó muchas muertes por viruela, sobre todo de niños, así que bajó la mortalidad y la población creció. Otra razón: la revolución agrícola dio más alimentos, y también mejoró la higiene (jabón, agua potable).</span>
+    <p class="q">d) ¿Una población que crece tanto necesita más o menos fábricas, alimentos y viviendas?</p>
+    <span class="ans hide">Necesita más. Si hay más personas, hacen falta más alimentos, más ropa y más casas, y eso aumenta la demanda de productos agrícolas e industriales. Además, esa población da la mano de obra que necesitan las fábricas.</span>
+  </div>
+
+  <div class="panel act">
+    <h3>5. Ciudades de humo y de fuego</h3>
+    <p class="q">1. Una frase sobre el aire, otra sobre el agua y otra sobre las viviendas de Mánchester, explicadas.</p>
+    <span class="ans hide">Aire: «el hollín ennegrecía las fachadas y la ropa tendida» → el humo del carbón ensuciaba todo. Agua: «los ríos Irk y Medlock recibían tintes, restos de las fábricas y aguas sucias» → los ríos estaban contaminados. Viviendas: «casas pequeñas, construidas espalda con espalda, sin patio ni ventilación» → los obreros vivían apiñados y sin higiene, por eso se extendían el cólera y la tuberculosis.</span>
+    <p class="q">2. ¿Qué problema de salud había en las fábricas textiles? ¿Y el peligro en Pittsburgh?</p>
+    <span class="ans hide">En las fábricas textiles, la pelusa de algodón que respiraban causaba tos y enfermedades de pulmón. En las acerías de Pittsburgh, el peligro era el fuego: quemaduras y accidentes en los hornos.</span>
+    <p class="q">3. ¿Cuál es la ciudad del humo y cuál la del fuego? ¿Qué industria tenía cada una?</p>
+    <span class="ans hide">La del humo es Mánchester, con industria textil del algodón. La del fuego es Pittsburgh, con industria siderúrgica (del acero).</span>
+    <p class="q">4. ¿Qué energía movía las fábricas de Lowell? ¿Por qué era más limpia?</p>
+    <span class="ans hide">La fuerza del agua de las cascadas del río Merrimack (energía hidráulica). Como no quemaban carbón, no echaban humo, y por eso sus calles estaban más limpias que las de Mánchester.</span>
+  </div>
+
+  <div class="panel act">
+    <h3>6. Objetos con historia</h3>
+    <p class="q">Elige tres y explica qué invento o cambio los hizo posibles.</p>
+    <span class="ans hide">Camiseta de algodón: las máquinas de hilar y el telar mecánico abarataron la tela. · Luz de tu habitación: la electricidad y la bombilla de Edison (1879). · Puente o edificio de acero: el convertidor Bessemer (1856) abarató el acero. · Autobús: el motor de explosión y el petróleo. · Reloj con horario fijo: en el sistema fabril los obreros entraban a una hora fija y trabajaban al ritmo de la máquina. · Lata de conservas: la producción industrial en serie y el transporte en tren y barco a vapor.</span>
+  </div>
+
+  <div class="panel act">
+    <h3>7. Verdadero o falso</h3>
+    <span class="ans hide">1. F → quemaban sobre todo <b>carbón</b>. · 2. F → en el sistema doméstico las familias trabajaban <b>en sus casas</b> (lo de las fábricas es el sistema fabril). · 3. F → los cercamientos <b>redujeron</b> las tierras comunales. · 4. V · 5. V · 6. V · 7. V · 8. F → hizo que hubiera <b>menos empresas y más grandes</b>.</span>
+  </div>
+
+  <div class="panel act">
+    <h3>8. Marxismo y anarquismo, frente a frente</h3>
+    <p class="q">a) Tabla.</p>
+    <div class="ans hide"><div class="tscroll"><table>
+      <tr><th></th><th>Marxismo</th><th>Anarquismo</th></tr>
+      <tr><td>Pensadores</td><td>Karl Marx y Friedrich Engels</td><td>Proudhon y Bakunin</td></tr>
+      <tr><td>Sociedad que querían</td><td>Comunista, sin clases ni propiedad privada</td><td>Sin Estado, con la propiedad colectivizada (comunas libres)</td></tr>
+      <tr><td>¿Qué hacer con el Estado?</td><td>Conquistarlo: dictadura del proletariado durante un tiempo</td><td>Destruirlo desde el primer día</td></tr>
+      <tr><td>¿Cómo llegar al cambio?</td><td>Revolución de los trabajadores organizados en un partido</td><td>Revolución, con métodos violentos y sin partidos</td></tr>
+      <tr><td>¿Elecciones y partidos?</td><td>Sí (partidos socialistas)</td><td>No, rechazan la política</td></tr>
+    </table></div></div>
+    <p class="q">b) ¿Quién lo diría?</p>
+    <span class="ans hide">1. M · 2. A · 3. M · 4. A · 5. A · 6. M («Proletarios de todos los países, uníos» es la frase final del Manifiesto Comunista).</span>
+  </div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section class="view" id="v-plan" hidden>
+  <p class="lead">Quedan dos tardes. La idea es practicar <b>hablando</b>, que es lo que harás en el examen, y no solo leyendo.</p>
+
+  <div class="panel day">
+    <h3>Lunes 7 <small>hoy · unos 60 min</small></h3>
+    <ul class="tasks" data-day="lun">
+      <li><label><input type="checkbox"><span>Leer los apuntes de los apartados 1 y 2 en la pestaña «Apuntes».</span></label></li>
+      <li><label><input type="checkbox"><span>Simulacro oral: bloques 1 y 2, todas las preguntas, en voz alta.</span></label></li>
+      <li><label><input type="checkbox"><span>Repetir solo las que fallaste («Solo las que fallé»).</span></label></li>
+    </ul>
+  </div>
+
+  <div class="panel day">
+    <h3>Martes 8 <small>unos 75 min</small></h3>
+    <ul class="tasks" data-day="mar">
+      <li><label><input type="checkbox"><span>Leer los apuntes de los apartados 3 y 4.</span></label></li>
+      <li><label><input type="checkbox"><span>Simulacro oral: bloques 3 y 4.</span></label></li>
+      <li><label><input type="checkbox"><span>Pestaña «Ficha resuelta»: intentar cada actividad antes de destaparla.</span></label></li>
+      <li><label><input type="checkbox"><span>Simulacro con «Todas las preguntas» y después «Solo las que fallé».</span></label></li>
+      <li><label><input type="checkbox"><span>Explicarle el tema a alguien de casa en 3 minutos (causas → primera → segunda → sociedad).</span></label></li>
+    </ul>
+  </div>
+
+  <div class="panel day">
+    <h3>Miércoles 9 <small>antes del examen · 10 min</small></h3>
+    <ul class="tasks" data-day="mie">
+      <li><label><input type="checkbox"><span>Solo «Solo las que fallé» en el simulacro.</span></label></li>
+      <li><label><input type="checkbox"><span>Repasar los nombres: Watt, Stephenson, Fulton, Bessemer, Adam Smith, Marx y Engels, Proudhon y Bakunin.</span></label></li>
+    </ul>
+  </div>
+
+  <div class="tip">
+    <b>Cómo contestar en el oral</b>
+    <ol>
+      <li><b>Define</b> primero: «La revolución agrícola fue…».</li>
+      <li><b>Explica el porqué</b> con «porque» o «gracias a».</li>
+      <li><b>Da un dato o un nombre</b>: un año, un inventor, un país.</li>
+      <li><b>Cierra con la consecuencia</b>: «Esto provocó que…».</li>
+      <li>Si te quedas en blanco, no te calles: empieza por lo que sí sepas del apartado. Todo está conectado y una idea te lleva a la siguiente.</li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<script>
+// Datos del simulacro: cada pregunta tiene bloque, ideas clave y respuesta modelo (sacadas de sus apuntes y de la ficha).
+const Q = [
+ {b:"1",q:"¿Qué es la Revolución Industrial? ¿Dónde y cuándo empezó?",k:["Crecimiento continuo y acelerado de la economía","Segunda mitad del siglo XVIII","En Gran Bretaña"],a:"La Revolución Industrial es el proceso de crecimiento continuo y acelerado de la economía que empezó en la segunda mitad del siglo XVIII en Gran Bretaña. Se pasó de trabajar a mano en talleres a producir con máquinas de vapor en fábricas."},
+ {b:"1",q:"¿Por qué creció tanto la población en Gran Bretaña en el siglo XVIII?",k:["Natalidad alta","Bajó la mortalidad","Mejor alimentación (nuevos cultivos: millo, papas)","Higiene privada y pública","Mejoras sanitarias: vacuna de la viruela, hospitales"],a:"Porque se mantuvo una natalidad alta y bajó la mortalidad. La mortalidad bajó gracias a mejoras en la alimentación (mejores técnicas y nuevos cultivos como el millo y las papas), a los progresos en la higiene privada (jabón, ropa de algodón) y pública (agua potable, limpieza de calles) y a las mejoras sanitarias, como la vacuna de la viruela y los hospitales."},
+ {b:"1",q:"¿Qué consecuencias tuvo la revolución demográfica?",k:["Más demanda de productos agrícolas e industriales","Más mano de obra","Más esperanza de vida","Más migraciones"],a:"Al haber más gente, aumentó la demanda de productos agrícolas e industriales, así que había que producir más. También aumentó la mano de obra disponible para las fábricas, aumentó la esperanza de vida y se intensificaron los movimientos migratorios."},
+ {b:"1",q:"Explica en qué consistió la revolución agrícola.",k:["Siglos XVII y XVIII","Sistema Norfolk","Herramientas y mecanización","Drenaje: más superficie cultivada","Nuevos cultivos"],a:"Entre los siglos XVII y XVIII cambió la forma de cultivar el campo. Se introdujo el sistema Norfolk, que daba más producción y permitía criar más ganado; se mejoraron las herramientas y se mecanizó el trabajo; nuevos sistemas de drenaje aumentaron la superficie cultivada y llegaron nuevos cultivos como el millo y la papa."},
+ {b:"1",q:"¿Qué es el sistema Norfolk y por qué era mejor?",k:["Rotación cuatrienal","Plantas forrajeras","No hay barbecho","Más producción","Más ganado: alimento y abono"],a:"Es una rotación cuatrienal: la tierra se divide en cuatro partes y cada año se cambia el cultivo, incluyendo plantas forrajeras para el ganado. Así no hay que dejar tierra en barbecho, se produce más y se puede criar más ganado, que además da abono para fertilizar."},
+ {b:"1",q:"¿Qué fueron las Enclosure Acts y qué consecuencias tuvieron?",k:["Leyes de cercamientos","Grandes propietarios se quedan las tierras comunales y las cercan","Agricultura como negocio","Ruina de campesinos","Éxodo rural"],a:"Fueron las leyes de cercamientos, que permitieron a los grandes propietarios apropiarse de las tierras comunales y cercarlas. La agricultura pasó a verse como un negocio para invertir y ganar dinero. Pero arruinaron a muchos campesinos, que tuvieron que emigrar a las ciudades: el éxodo rural. Esos campesinos fueron la mano de obra de las fábricas."},
+ {b:"1",q:"¿Qué relación hay entre la revolución agrícola y la industrial?",k:["Más alimentos → más población","Beneficios reinvertidos en banca e industria","Campesinos arruinados → mano de obra (éxodo rural)"],a:"La revolución agrícola preparó la industrial de tres formas: dio más alimentos, y por eso creció la población; sus beneficios se reinvirtieron en la banca y la industria; y los campesinos arruinados por los cercamientos emigraron a las ciudades y se convirtieron en los obreros de las fábricas."},
+ {b:"1",q:"¿Por qué la Revolución Industrial empezó en Gran Bretaña? Justifica.",k:["Mercado interior: comunicaciones y sin aduanas interiores","Comercio con las colonias (Trece Colonias, India)","Burguesía con mentalidad de negocios","Carbón y hierro abundantes"],a:"Por cuatro condicionantes. Tenía un mercado interior sólido, con buenas comunicaciones terrestres y fluviales y sin aduanas interiores. Tenía un comercio exterior muy rentable con sus colonias, como las Trece Colonias y la India. Su burguesía tenía mentalidad de negocios y estaba dispuesta a invertir y arriesgar. Y tenía abundancia de materias primas: carbón y hierro."},
+ {b:"2",q:"¿Cómo se pasó del taller a la fábrica?",k:["Taller 1700: manual, herramientas básicas","Manufactura 1750: semimanual, maquinaria hidráulica","Fábrica 1770: maquinaria a vapor"],a:"Hacia 1700 se trabajaba en talleres, a mano y con herramientas básicas. Hacia 1750 aparecen las manufacturas reales, con trabajo semimanual y maquinaria hidráulica, movida por agua. Y desde 1770 aparece la fábrica industrial, donde se trabaja con maquinaria a vapor."},
+ {b:"2",q:"¿Cómo era el trabajo de los obreros en la fábrica?",k:["Nuevo lugar: la fábrica","Especializados en una fase: división del trabajo","Horario fijo","Al ritmo de la máquina"],a:"La fábrica fue el nuevo lugar de trabajo, y los obreros, los nuevos trabajadores. Cada obrero se especializaba en una sola fase del proceso, lo que se llama división del trabajo. Tenían un horario fijo y trabajaban al ritmo que marcaba la máquina."},
+ {b:"2",q:"¿Por qué la industria textil del algodón fue un sector pionero?",k:["Algodón de las Trece Colonias y la India","Primera en usar innovaciones: hiladoras mecánicas y lanzadera volante","Vapor → más producción → venta internacional","Beneficios reinvertidos en agricultura y siderurgia"],a:"Porque fue la primera en incorporar innovaciones técnicas: hiladoras mecánicas para hilar y la lanzadera volante para tejer. El algodón llegaba de las Trece Colonias y de la India. Con la maquinaria a vapor se producía mucho más y se vendía en todo el mundo, y sus beneficios se reinvirtieron en otras actividades como la agricultura y la siderurgia."},
+ {b:"2",q:"¿Por qué la máquina de vapor liberó a las fábricas de estar junto a un río?",k:["Antes: la water frame necesitaba la fuerza del agua","El vapor funciona con carbón","Las fábricas pueden ir a cualquier sitio (ciudades, minas, puertos)"],a:"Porque antes las máquinas, como la water frame de Arkwright, se movían con la fuerza del agua, y por eso las fábricas tenían que estar junto a los ríos. La máquina de vapor funciona quemando carbón, que se puede transportar, así que las fábricas pudieron instalarse en las ciudades o cerca de las minas y los puertos."},
+ {b:"2",q:"¿Qué cambios hubo en la siderurgia durante la Primera Revolución Industrial?",k:["Carbón de coque (mineral)","Hierro al principio frágil y caro","Finales del XVIII: altos hornos","Hierro de calidad y barato","Aparece el acero"],a:"Se empezó a usar carbón de coque, de origen mineral, para fabricar hierro, aunque al principio salía frágil y caro. A finales del siglo XVIII se creó un nuevo procedimiento, los altos hornos, que daban hierro de calidad y barato, y apareció el acero."},
+ {b:"2",q:"Explica la revolución de los transportes.",k:["Carreteras y canales (más barato, seguro, más carga)","Barco a vapor de Fulton","Locomotora de Stephenson","Seguro, rápido y barato"],a:"En la segunda mitad del siglo XVIII mejoraron las carreteras y se construyeron canales, con un transporte más barato, más seguro y con más capacidad de carga. A principios del XIX se aplicó la máquina de vapor a los barcos, con el barco a vapor de Fulton, y apareció la locomotora a vapor de Stephenson, que permitió transportar mercancías y pasajeros de forma segura, rápida y barata."},
+ {b:"2",q:"¿Por qué el ferrocarril impulsó otros sectores de la industria?",k:["Minería: carbón y hierro","Metalurgia: hierro","Siderurgia: raíles y trenes"],a:"Porque para construir y mover los trenes hacían falta muchos materiales. Impulsó la minería, para sacar carbón y hierro; la metalurgia, para fabricar el hierro; y la siderurgia, para fabricar los raíles y los propios ferrocarriles."},
+ {b:"2",q:"¿Qué consecuencias tuvo la revolución de los transportes?",k:["Nuevos oficios","Comercio: bajan precios y tiempos","Especialización económica mundial","Mejor dieta: alimentos perecederos","Emigración y exploración"],a:"Favoreció nuevas actividades y oficios. Impulsó el comercio, porque bajaron los precios y el tiempo de transporte. Creó una especialización económica mundial: unos países se industrializan y otros venden materias primas. Y cambió la vida cotidiana: mejoró la dieta, porque los alimentos perecederos llegaban frescos, y facilitó la emigración y la exploración del mundo."},
+ {b:"3",q:"¿Qué nuevas fuentes de energía aparecen en la Segunda Revolución Industrial?",k:["Electricidad: transportes y comunicaciones","Petróleo","Motor de explosión"],a:"La electricidad, que se aplicó a nuevos medios de transporte y a las comunicaciones, como el teléfono o la bombilla. Y el petróleo, que tuvo un gran desarrollo tras la invención del motor de explosión, el de los automóviles."},
+ {b:"3",q:"¿Cuáles fueron las nuevas industrias de la Segunda Revolución Industrial?",k:["Siderúrgica: convertidor Bessemer, acero barato","Química: derivados del petróleo y caucho","Eléctrica","Automovilística"],a:"La siderúrgica, que con el convertidor Bessemer producía acero más barato; la química, que usaba los derivados del petróleo y el caucho para hacer productos sintéticos y farmacéuticos; la eléctrica, que producía y distribuía la electricidad; y la automovilística."},
+ {b:"3",q:"Explica el taylorismo, el trabajo en cadena y la producción en serie.",k:["Objetivo: aumentar la producción","Taylorismo: pequeñas tareas, salario según ellas","Cadena: cinta de montaje, de operario en operario","Serie: grandes cantidades, piezas iguales"],a:"Son formas de aumentar la producción. El taylorismo divide el proceso en pequeñas tareas y el salario se cobra según ellas. En el trabajo en cadena el producto pasa de un operario a otro por una cinta de montaje, como hizo Ford en 1913 con el Ford T. La producción en serie fabrica grandes cantidades con piezas estandarizadas, todas iguales."},
+ {b:"3",q:"¿Qué es el liberalismo económico? Explica los principios de Adam Smith.",k:["Base del capitalismo industrial","Libre iniciativa: beneficio y reinversión","Oferta y demanda: el mercado se autorregula","Competencia: innovación y precios más bajos"],a:"Es la base del capitalismo industrial: defiende un mercado libre. Adam Smith estableció sus principios: la libre iniciativa, porque el motor de la economía es ganar beneficios y reinvertirlos; la ley de la oferta y la demanda, por la que el mercado se regula solo entre productores y consumidores; y la ley de la competencia, que estimula la innovación y abarata la producción."},
+ {b:"3",q:"¿Qué es una sociedad anónima? ¿Qué papel tuvieron los bancos?",k:["Capital dividido en acciones","Se compran en Bolsa → socio","Bancos guardan ahorros y prestan a la industria","Capitalismo financiero"],a:"Es una empresa cuyo capital se divide en participaciones llamadas acciones, que se compran en la Bolsa, y así el comprador se hace socio. Hacían falta porque las nuevas industrias necesitaban mucho dinero. Los bancos guardaban los ahorros de los particulares y prestaban ese dinero a la industria; así surgió el capitalismo financiero."},
+ {b:"3",q:"¿Cómo se extendió la industrialización fuera de Gran Bretaña? Habla de Japón.",k:["1.ª mitad XIX: Bélgica y Francia","2.ª mitad XIX: Alemania","Finales XIX: Japón, rápido y potente","Tradición + tecnología occidental","Industria, ferrocarril; textil y armamento"],a:"En fases. En la primera mitad del siglo XIX, Bélgica y Francia; en la segunda mitad, Alemania, entre otros; y a finales del XIX, Japón, de forma muy rápida y potente. Japón combinó el respeto a sus tradiciones con la adquisición de tecnología moderna occidental, invirtió en industrias y ferrocarriles, y destacó en el textil y en la industria pesada, sobre todo el armamento."},
+ {b:"4",q:"¿Qué consecuencias demográficas tuvo la industrialización en el siglo XIX?",k:["La población europea se duplicó (203 → 408 millones)","Baja la mortalidad, esperanza de vida de 35 a 50","Natalidad alta","Grandes migraciones"],a:"A lo largo del siglo XIX la población europea se duplicó, de 203 a 408 millones, porque bajó la mortalidad, la esperanza de vida subió de 35 a 50 años y la natalidad siguió alta. Además se produjeron grandes migraciones."},
+ {b:"4",q:"Explica las migraciones del siglo XIX.",k:["Éxodo rural → urbanización","Transoceánicas: América, Australia, Nueva Zelanda","Hasta 1870: británicos y escandinavos","Desde 1870: italianos, españoles, griegos, turcos"],a:"Hubo dos tipos. El éxodo rural: la gente se iba del campo a las ciudades, donde se necesitaba mano de obra, y así se urbanizó Europa. Y las migraciones transoceánicas, hacia América, Australia y Nueva Zelanda: hasta 1870 emigraban sobre todo británicos y escandinavos, y desde 1870, italianos, españoles, griegos y turcos."},
+ {b:"4",q:"¿Qué es la sociedad de clases? ¿En qué se diferencia de la anterior?",k:["Igualdad jurídica (todos iguales ante la ley)","Grandes diferencias económicas por la propiedad","Mujeres subordinadas al varón","Burguesía y proletariado"],a:"Es la nueva sociedad basada en la igualdad jurídica: todos son iguales ante la ley y ya no hay privilegios de nacimiento, como en la sociedad estamental. Pero seguía habiendo grandes diferencias económicas según la propiedad, y las mujeres seguían subordinadas al varón. Se dividía en burguesía y proletariado."},
+ {b:"4",q:"¿Quiénes formaban la burguesía y qué valores tenía?",k:["Alta burguesía: empresarios de éxito","Trabajo y esfuerzo","Ahorro y sobriedad","Familia y hogar","Pequeña burguesía: maestros, pequeños comerciantes"],a:"La alta burguesía eran empresarios de éxito, y sus valores se impusieron al resto de la sociedad: la importancia del trabajo y el esfuerzo, el ahorro y la sobriedad, y la exaltación de la familia y el hogar. La pequeña burguesía, como maestros y pequeños comerciantes, tenía cierto nivel económico y educativo."},
+ {b:"4",q:"¿Quiénes formaban el proletariado?",k:["Campesinos, de pequeños propietarios a jornaleros","Obreros de las fábricas","Servicio doméstico"],a:"Mayoritariamente campesinos, desde pequeños propietarios hasta jornaleros. El proletariado propiamente dicho eran los obreros de las fábricas. También el servicio doméstico."},
+ {b:"4",q:"¿Qué fue el ludismo?",k:["Primeras protestas, hasta mediados del XIX","Reacciones espontáneas","Contra las máquinas","Las culpaban de sus malas condiciones"],a:"Fue una de las primeras manifestaciones del movimiento obrero, hasta mediados del siglo XIX. Eran reacciones espontáneas en las que los obreros rompían las máquinas, porque las culpaban de sus malas condiciones laborales y de quitarles el trabajo."},
+ {b:"4",q:"¿Qué defendía el marxismo?",k:["Marx y Engels, Manifiesto Comunista","Lucha de clases: burguesía (medios de producción) contra obreros (fuerza de trabajo)","Revolución y dictadura del proletariado","Sociedad comunista sin clases ni propiedad privada","Partidos socialistas"],a:"Es la teoría de Karl Marx y Friedrich Engels, expuesta en el Manifiesto Comunista. Dice que hay una lucha de clases entre la burguesía, dueña de los medios de producción, y los obreros, que solo tienen su fuerza de trabajo. Propone una revolución para que los obreros tomen el poder (la dictadura del proletariado) y llegar a una sociedad comunista sin clases ni propiedad privada. Defiende participar en política con partidos socialistas."},
+ {b:"4",q:"¿Qué defendía el anarquismo?",k:["Proudhon y Bakunin","Contra cualquier forma de Estado","Colectivización de la propiedad","Rechazo a la política","Métodos violentos"],a:"Es una teoría desarrollada por varios pensadores, sobre todo Proudhon y Bakunin. Se opone a cualquier forma de Estado, defiende la colectivización de la propiedad, rechaza participar en política y en elecciones, y era partidario de métodos violentos."},
+ {b:"4",q:"¿En qué se diferencian el marxismo y el anarquismo?",k:["Estado: conquistarlo (M) / destruirlo ya (A)","Política: sí, partidos (M) / no (A)","Pensadores: Marx y Engels / Proudhon y Bakunin","En común: acabar con la propiedad privada"],a:"Los dos quieren acabar con la propiedad privada y con la burguesía, pero se diferencian en el Estado y en la política. Los marxistas quieren conquistar el Estado y que los obreros gobiernen durante un tiempo, y participan en elecciones con partidos socialistas. Los anarquistas quieren destruir el Estado desde el primer día y rechazan la política y las elecciones."},
+ {b:"F",q:"¿Cómo se vivía en las ciudades industriales como Mánchester?",k:["Humo y hollín del carbón","Ríos contaminados","Casas pequeñas sin ventilación","Cólera y tuberculosis","Pelusa de algodón en las fábricas"],a:"Muy mal. El humo del carbón ennegrecía la ciudad, los ríos estaban llenos de tintes y aguas sucias, y los obreros vivían en casas pequeñas, sin patio ni ventilación, compartiendo letrina. Por eso se extendían el cólera y la tuberculosis. Dentro de las fábricas textiles respiraban pelusa de algodón y enfermaban de los pulmones."},
+ {b:"F",q:"Explica la cadena de inventos del textil: cada invento resolvía un problema y creaba otro.",k:["Lanzadera volante (1733): se teje rápido, falta hilo","Spinning jenny: hilo fino","Water frame: hilo fuerte, pero junto a ríos","Mule: más hilo, falta tejer","Telar mecánico: tejedores sin trabajo"],a:"La lanzadera volante de Kay (1733) hizo tejer más rápido, pero faltaba hilo. La spinning jenny hilaba varios hilos, pero finos. La water frame de Arkwright daba hilo fuerte movido por agua, pero las fábricas tenían que estar junto a los ríos. La mule producía más hilo y más resistente, y entonces faltaba capacidad para tejer. El telar mecánico de Cartwright tejía con máquinas, pero los tejedores manuales perdieron su trabajo."},
+ {b:"F",q:"Di tres inventos de la Segunda Revolución Industrial con su inventor y su año.",k:["Bessemer 1856 (acero)","Bell 1876 (teléfono)","Edison 1879 (bombilla)","Benz 1886 (automóvil)","Ford 1913 (cadena de montaje)"],a:"El convertidor de Bessemer (1856), que abarató el acero; el teléfono de Graham Bell (1876); la bombilla de Edison (1879); el automóvil de gasolina de Benz (1886); y la cadena de montaje de Ford (1913). Casi todos se concentran entre 1850 y 1900 y usan la electricidad, el petróleo o el acero."},
+ {b:"F",q:"¿Cuánto creció la población de Inglaterra y Gales entre 1801 y 1901, y por qué?",k:["De 8,9 a 32,5 millones","Casi 4 veces (unas 3,7)","Vacuna de Jenner: baja la mortalidad","Más alimentos e higiene"],a:"Pasó de 8,9 a 32,5 millones, es decir, se multiplicó casi por cuatro (unas 3,7 veces). Fue sobre todo porque bajó la mortalidad: la vacuna de Jenner contra la viruela, la mejor alimentación gracias a la revolución agrícola y la mejor higiene."}
+];
+const NAMES={"1":"1 · Causas","2":"2 · Primera Revolución","3":"3 · Segunda Revolución","4":"4 · Sociedad","F":"Ficha"};
+
+// Progreso guardado en el propio móvil (localStorage), no se envía a ningún sitio.
+const KEY="geo-ri-oral-v1";
+let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+const $=s=>document.querySelector(s);
+let pool=[],cur=null;
+
+function buildPool(){
+  const b=$("#f-bloque").value, onlyBad=$("#f-fallos").checked;
+  pool=Q.map((x,i)=>i).filter(i=>(b==="all"||Q[i].b===b)&&(!onlyBad||st[i]==="bad"||st[i]==="mid"));
+}
+function pick(){
+  buildPool();
+  if(!pool.length){cur=null;render();return}
+  // Primero las que nunca has visto o fallaste; luego el resto.
+  const pri=pool.filter(i=>st[i]!=="ok"&&i!==cur);
+  const from=pri.length?pri:pool.filter(i=>i!==cur);
+  const list=from.length?from:pool;
+  cur=list[Math.floor(Math.random()*list.length)];
+  render();
+}
+function render(){
+  const ans=$("#q-ans");ans.hidden=true;$("#q-show").hidden=false;$("#q-hint").hidden=false;
+  if(cur===null){
+    $("#q-tag").textContent="";$("#q-count").textContent="";
+    $("#q-text").textContent=$("#f-fallos").checked?"¡No te queda ninguna fallada en este bloque! Quita «Solo las que fallé» para seguir.":"No hay preguntas aquí.";
+    $("#q-show").hidden=true;$("#q-hint").hidden=true;stats();return;
+  }
+  const x=Q[cur];
+  $("#q-tag").textContent=NAMES[x.b];
+  $("#q-count").textContent=pool.length+" en este bloque";
+  $("#q-text").textContent=x.q;
+  $("#q-keys").innerHTML=x.k.map(k=>'<li><label><input type="checkbox"><span>'+k+'</span></label></li>').join("");
+  $("#q-model").textContent=x.a;
+  stats();
+}
+function stats(){
+  let ok=0,mid=0,bad=0;Q.forEach((_,i)=>{if(st[i]==="ok")ok++;else if(st[i]==="mid")mid++;else if(st[i]==="bad")bad++});
+  const nv=Q.length-ok-mid-bad;
+  $("#stats").innerHTML=[["Sabidas",ok,"var(--ok)"],["Regular",mid,"var(--warn)"],["Falladas",bad,"var(--bad)"],["Sin ver",nv,"var(--muted)"]]
+    .map(s=>'<div class="stat"><div class="v" style="color:'+s[2]+'">'+s[1]+'</div><div class="k">'+s[0]+'</div></div>').join("");
+  const p=n=>(n/Q.length*100)+"%";
+  $("#bar").innerHTML='<i style="width:'+p(ok)+';background:var(--ok)"></i><i style="width:'+p(mid)+';background:var(--warn)"></i><i style="width:'+p(bad)+';background:var(--bad)"></i>';
+}
+$("#q-show").onclick=()=>{$("#q-ans").hidden=false;$("#q-show").hidden=true;$("#q-hint").hidden=true};
+document.querySelectorAll(".grade .btn").forEach(b=>b.onclick=()=>{st[cur]=b.dataset.g;save();pick();window.scrollTo({top:$("#qcard").offsetTop-70,behavior:"smooth"})});
+$("#q-skip").onclick=pick;
+$("#f-bloque").onchange=()=>{cur=null;pick()};
+$("#f-fallos").onchange=()=>{cur=null;pick()};
+$("#q-reset").onclick=()=>{if(confirm("¿Borrar todo tu progreso del simulacro?")){st={};save();pick()}};
+$("#q-say").onclick=()=>{
+  if(!("speechSynthesis" in window)||cur===null)return;
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(Q[cur].q);u.lang="es-ES";u.rate=.95;speechSynthesis.speak(u);
+};
+if(!("speechSynthesis" in window))$("#q-say").hidden=true;
+
+// Pestañas
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(o=>o.setAttribute("aria-selected",o===t));
+  document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+t.dataset.tab);
+  window.scrollTo({top:0});
+});
+
+// Tapar conceptos
+$("#tapar").onclick=()=>{
+  const on=document.body.classList.toggle("tapar");
+  $("#tapar").textContent=on?"Destapar conceptos":"Tapar conceptos";
+  document.querySelectorAll(".concept,.def").forEach(c=>c.classList.remove("open"));
+};
+document.querySelectorAll(".concept,.def").forEach(c=>c.onclick=()=>{if(document.body.classList.contains("tapar"))c.classList.toggle("open")});
+
+// Ficha: tocar para destapar
+document.querySelectorAll(".ans").forEach(a=>a.onclick=()=>a.classList.remove("hide"));
+$("#ficha-toggle").onclick=()=>{
+  const anyHidden=document.querySelector(".ans.hide");
+  document.querySelectorAll(".ans").forEach(a=>a.classList.toggle("hide",!anyHidden));
+  $("#ficha-toggle").textContent=anyHidden?"Tapar todas":"Destapar todas";
+};
+
+// Plan: casillas guardadas
+const PK="geo-ri-plan-v1";let pl={};try{pl=JSON.parse(localStorage.getItem(PK))||{}}catch(e){}
+document.querySelectorAll(".tasks").forEach(ul=>ul.querySelectorAll("input").forEach((inp,i)=>{
+  const id=ul.dataset.day+i;inp.checked=!!pl[id];
+  inp.onchange=()=>{pl[id]=inp.checked;try{localStorage.setItem(PK,JSON.stringify(pl))}catch(e){}};
+}));
+
+pick();
+</script>
+</body>
+</html>
